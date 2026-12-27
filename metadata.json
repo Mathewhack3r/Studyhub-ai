@@ -1,0 +1,6 @@
+{
+  "name": "StudyHub AI",
+  "description": "AI-powered study assistant transforming lecture notes and documents into structured summaries and interactive quizzes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
