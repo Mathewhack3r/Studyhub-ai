@@ -1,12 +1,13 @@
-import * as pdfjsLib from 'pdfjs-dist';
+/// <reference types="vite/client" />
+import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
+import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import mammoth from 'mammoth';
 import { SupportedFileType } from '../types';
 
-// Set up pdf.js worker using dynamic CDN or local fallback if worker is needed
-if (typeof window !== 'undefined' && 'GlobalWorkerOptions' in pdfjsLib) {
-  // Use unpkg CDN matching pdfjs-dist version or disable worker in main thread if necessary
-  pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version || '3.11.174'}/pdf.worker.min.js`;
-}
+// Bundle the worker from the installed package so it is served from our own site
+// and always matches the pdf.js version in use. The legacy build includes polyfills
+// for browsers that lack the newest JavaScript features.
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 export interface ExtractedDocumentResult {
   text: string;
